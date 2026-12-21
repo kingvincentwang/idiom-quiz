@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>關西國小成語學習網｜學生使用說明</title>
+<style>
+  :root {
+    --red: #8b1e1e;
+    --red-dark: #6a1414;
+    --red-soft: #fbeeee;
+    --gold: #c9962b;
+    --ink: #2b2522;
+    --muted: #6d625c;
+    --line: #e8dfda;
+    --paper: #fffdfa;
+    --bg: #f6f1ec;
+    --green: #2f7a4f;
+    --green-soft: #eaf5ee;
+    --amber-soft: #fff6e0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.8;
+    font-size: 17px;
+  }
+
+  /* ---------- 頁首 ---------- */
+  header.top {
+    background: var(--red);
+    color: #fff;
+    padding: 44px 24px 38px;
+    text-align: center;
+    border-bottom: 6px solid var(--gold);
+  }
+  header.top .seal {
+    display: inline-block;
+    border: 2px solid rgba(255,255,255,.75);
+    padding: 2px 12px;
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+  }
+  header.top h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 42px);
+    letter-spacing: 4px;
+    font-weight: 800;
+  }
+  header.top p { margin: 10px 0 0; opacity: .9; }
+
+  /* ---------- 版面 ---------- */
+  .layout {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 32px;
+    padding: 32px 20px 60px;
+  }
+  nav.toc {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 16px;
+    font-size: 15px;
+  }
+  nav.toc h2 {
+    font-size: 15px;
+    margin: 0 0 8px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+  nav.toc a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+  }
+  nav.toc a:hover { background: var(--red-soft); border-left-color: var(--red); }
+
+  main { min-width: 0; }
+
+  section.card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px 30px;
+    margin-bottom: 22px;
+    scroll-margin-top: 20px;
+  }
+  section.card h3 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    color: var(--red-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section.card h3 .icon { font-size: 26px; }
+  section.card h4 { margin: 20px 0 6px; font-size: 18px; }
+  p { margin: 8px 0; }
+
+  /* ---------- 步驟 ---------- */
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 14px 0; }
+  ol.steps > li {
+    counter-increment: s;
+    position: relative;
+    padding: 4px 0 12px 52px;
+  }
+  ol.steps > li::before {
+    content: counter(s);
+    position: absolute;
+    left: 0; top: 2px;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  ol.steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 16px; top: 38px; bottom: 0;
+    border-left: 2px dashed #d9c4bd;
+  }
+
+  /* 介面元素示意 */
+  .ui-btn {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    border-radius: 6px;
+    padding: 0 10px;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: nowrap;
+  }
+  .ui-btn.ghost { background: #fff; color: var(--red); border: 1.5px solid var(--red); }
+  .ui-tab {
+    display: inline-block;
+    border: 1.5px solid #cfc3bd;
+    border-radius: 999px;
+    padding: 0 12px;
+    font-size: 14px;
+    line-height: 1.8;
+    background: #fff;
+  }
+  kbd {
+    font-family: inherit;
+    background: #fff;
+    border: 1px solid #cfc3bd;
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    padding: 0 6px;
+    font-size: 14px;
+  }
+  code {
+    background: #f2ebe6;
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 15px;
+    font-family: Consolas, "Courier New", monospace;
+  }
+
+  /* 提示框 */
+  .note {
+    border-radius: 12px;
+    padding: 12px 16px 12px 48px;
+    margin: 14px 0;
+    position: relative;
+  }
+  .note::before { position: absolute; left: 16px; top: 11px; font-size: 20px; }
+  .note.tip { background: var(--green-soft); border-left: 5px solid var(--green); }
+  .note.tip::before { content: "💡"; }
+  .note.warn { background: var(--amber-soft); border-left: 5px solid var(--gold); }
+  .note.warn::before { content: "⚠️"; }
+  .note strong { color: var(--ink); }
+
+  /* 導覽列示意 */
+  .navmock {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--red);
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin: 12px 0;
+  }
+  .navmock span {
+    color: #fff;
+    font-size: 14px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,.12);
+  }
+  .navmock span.hi { background: var(--gold); color: #2b1a00; font-weight: 700; }
+
+  /* 功能格 */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .tile {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: #fff;
+  }
+  .tile b { display: block; color: var(--red-dark); margin-bottom: 4px; }
+  .tile small { color: var(--muted); font-size: 14px; }
+
+  /* 表格 */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3ece7; white-space: nowrap; }
+  td code { white-space: nowrap; }
+
+  /* FAQ */
+  details {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    margin: 10px 0;
+    padding: 0 16px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: 12px 0;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "＋"; color: var(--red); margin-right: 8px; }
+  details[open] summary::before { content: "－"; }
+  details > div { padding: 0 0 14px; }
+
+  footer.credit {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 24px 16px 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; }
+    section.card { padding: 20px 18px; }
+  }
+
+  @media print {
+    body { background: #fff; font-size: 13pt; }
+    nav.toc { display: none; }
+    .layout { display: block; padding: 0; }
+    header.top { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section.card { break-inside: avoid; border-color: #ccc; }
+    details { break-inside: avoid; }
+    details > div { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="seal">使用說明</div>
+  <h1>關西國小成語學習網</h1>
+  <p>學生操作說明</p>
+</header>
+
+<div class="layout">
+
+  <nav class="toc" aria-label="目錄">
+    <h2>目錄</h2>
+    <a href="#overview">網站導覽</a>
+    <a href="#account">註冊與登入</a>
+    <a href="#learn">成語學習區</a>
+    <a href="#quiz">文意測驗區</a>
+    <a href="#reading">閱讀測驗</a>
+    <a href="#dashboard">個人儀表板</a>
+    <a href="#ranking">排行榜</a>
+    <a href="#faq">常見問題</a>
+  </nav>
+
+  <main>
+
+    <section class="card" id="overview">
+      <h3><span class="icon">🧭</span>網站導覽</h3>
+      <p>網站最上方是紅色的導覽列，點選就能切換到各個功能：</p>
+      <div class="navmock">
+        <span>首頁</span><span>成語學習區</span><span>文意測驗區</span><span>閱讀測驗</span>
+        <span>成語寫短文</span><span>成語遊戲天地</span><span>成語大挑戰</span><span>看故事學成語</span>
+        <span class="hi">登入</span><span class="hi">註冊</span>
+      </div>
+      <div class="grid">
+        <div class="tile"><b>📚 成語學習區</b>看成語的注音、意思、典故和例句。<br><small>不用登入也能看</small></div>
+        <div class="tile"><b>📝 文意測驗區</b>隨機 10 題選擇題，每題 10 分。<br><small>需要登入</small></div>
+        <div class="tile"><b>📖 閱讀測驗</b>先讀成語故事，再回答問題，滿分 100 分。<br><small>需要登入</small></div>
+        <div class="tile"><b>📊 個人儀表板</b>查看自己的學習進度和測驗成績。<br><small>需要登入</small></div>
+      </div>
+      <p>「成語寫短文」、「成語遊戲天地」、「成語大挑戰」、「看故事學成語」是另外的學習網站，點了會<strong>開新分頁</strong>，部分網站需要用學校 Google 帳號登入。</p>
+    </section>
+
+    <section class="card" id="account">
+      <h3><span class="icon">🔑</span>註冊與登入</h3>
+      <h4>第一次使用：註冊帳號</h4>
+      <ol class="steps">
+        <li>點導覽列右上角的 <span class="ui-btn">註冊</span>，或首頁的 <span class="ui-btn ghost">立即註冊</span>。</li>
+        <li>填寫四個欄位：
+          <div class="table-wrap">
+            <table>
+              <tr><th>欄位</th><th>怎麼填</th></tr>
+              <tr><td>用戶名</td><td>登入時要用的名字，建議填<strong>真實姓名</strong>，排行榜上會顯示這個名字。30 個字以內，不能和別人重複。</td></tr>
+              <tr><td>電子郵件</td><td>填自己的電子郵件，一個信箱只能註冊一次。</td></tr>
+              <tr><td>密碼</td><td>自己記得住、別人猜不到的密碼。</td></tr>
+              <tr><td>班級</td><td>例如 <code>四甲</code>、<code>401</code>，請依照老師規定的寫法。</td></tr>
+            </table>
+          </div>
+        </li>
+        <li>按 <span class="ui-btn">註冊</span>，看到「註冊成功！請登入」就完成了，畫面會自動跳到登入頁。</li>
+      </ol>
+
+      <h4>登入</h4>
+      <ol class="steps">
+        <li>點 <span class="ui-btn">登入</span>，輸入用戶名和密碼。</li>
+        <li>按 <span class="ui-btn">登入</span> 後會進入「個人學習儀表板」，右上角會出現「您好，○○○」。</li>
+      </ol>
+      <div class="note tip">登入後就算<strong>重新整理頁面</strong>也不會被登出。一段時間（約 6 小時）沒有使用會自動登出，再登入一次就好。</div>
+      <div class="note warn">用公用電腦時，離開前請按右上角的 <span class="ui-btn">登出</span>，免得別人用你的帳號考試。</div>
+    </section>
+
+    <section class="card" id="learn">
+      <h3><span class="icon">📚</span>成語學習區</h3>
+      <ol class="steps">
+        <li>點導覽列的「成語學習區」，或首頁的 <span class="ui-btn">開始學習</span>。</li>
+        <li>用上方的分頁選難度：
+          <span class="ui-tab">初級</span> <span class="ui-tab">中級</span> <span class="ui-tab">高級</span> <span class="ui-tab">所有成語</span>
+        </li>
+        <li>想找特定成語，可以在搜尋框輸入<strong>成語、注音或意思裡的字</strong>，再按 <span class="ui-btn">搜尋</span>。</li>
+        <li>點任何一張成語卡片，就能看到<strong>釋義、典故、例句</strong>。看完按 <span class="ui-btn ghost">返回列表</span>。</li>
+      </ol>
+      <div class="note tip">有登入的話，打開成語詳細內容約 1 秒後，系統會<strong>自動標記為「已學習」</strong>，卡片上會出現 ✅，儀表板的學習進度也會增加。</div>
+    </section>
+
+    <section class="card" id="quiz">
+      <h3><span class="icon">📝</span>文意測驗區</h3>
+      <ol class="steps">
+        <li>登入後，點導覽列的「文意測驗區」。</li>
+        <li>系統會從題庫<strong>隨機抽 10 題</strong>，每題 10 分，滿分 100 分。</li>
+        <li>每一題都要選一個答案。如果有題目沒作答，按提交時會提醒你是哪幾題。</li>
+        <li>全部作答後按 <span class="ui-btn">提交測驗</span>，馬上就會看到分數、答對題數和答錯題數。</li>
+        <li>想再練習，按 <span class="ui-btn">再試一次</span> 會重新抽 10 題。</li>
+      </ol>
+      <div class="note warn">每份考卷只能交一次。拿到題目後超過 <strong>1 小時</strong>才交卷會失效，需要重新開始測驗。</div>
+      <div class="note tip">每次測驗的分數都會<strong>累加</strong>到文意測驗排行榜的總分，多練習就能往上爬！</div>
+    </section>
+
+    <section class="card" id="reading">
+      <h3><span class="icon">📖</span>閱讀測驗</h3>
+      <ol class="steps">
+        <li>登入後，點導覽列的「閱讀測驗」，用分頁選 <span class="ui-tab">初級</span> <span class="ui-tab">中級</span> <span class="ui-tab">高級</span> <span class="ui-tab">所有測驗</span>。</li>
+        <li>選一篇，按 <span class="ui-btn">開始測驗</span>。</li>
+        <li>先仔細閱讀上方的成語故事，再回答下面的問題。</li>
+        <li>全部作答後按 <span class="ui-btn">提交答案</span>，會看到分數和答對、答錯題數。</li>
+      </ol>
+      <div class="note tip">
+        閱讀測驗以<strong>答對的比例</strong>計分，不論有幾題，<strong>滿分都是 100 分</strong>。<br>
+        已經做過的測驗會標示「已測」，按鈕會變成 <span class="ui-btn ghost">重新測驗</span>。同一篇重新測驗時，<strong>會以最新一次的分數取代舊分數</strong>，不會重複累加。
+      </div>
+    </section>
+
+    <section class="card" id="dashboard">
+      <h3><span class="icon">📊</span>個人儀表板</h3>
+      <p>登入後點右上角的「您好，○○○」就能打開，畫面上有三條進度條：</p>
+      <div class="grid">
+        <div class="tile"><b>學習進度</b>已學習的成語數 ÷ 全部成語數。</div>
+        <div class="tile"><b>文意測驗進度</b>所有文意測驗的平均答對率（得分 ÷ 滿分）。</div>
+        <div class="tile"><b>閱讀測驗進度</b>完成的閱讀測驗篇數 ÷ 全部篇數。</div>
+      </div>
+      <p>下方會列出你學過的成語、做過的測驗，方便複習。</p>
+    </section>
+
+    <section class="card" id="ranking">
+      <h3><span class="icon">🏆</span>排行榜</h3>
+      <p>首頁會顯示兩個排行榜的<strong>前十名</strong>，包含姓名、班級和總分：</p>
+      <ul>
+        <li><strong>文意測驗排行榜</strong>：每次文意測驗的分數加總。</li>
+        <li><strong>閱讀測驗排行榜</strong>：每一篇閱讀測驗的分數加總（同一篇只算最新一次）。</li>
+      </ul>
+      <p>交卷後排行榜會立刻更新，回到首頁就能看到。</p>
+    </section>
+
+    <section class="card" id="faq">
+      <h3><span class="icon">❓</span>常見問題</h3>
+
+      <details>
+        <summary>出現「登入已逾時，請重新登入」</summary>
+        <div>太久沒有操作，系統自動登出了。按右上角的 <span class="ui-btn">登出</span>（如果有看到的話），再重新登入就可以繼續使用。</div>
+      </details>
+
+      <details>
+        <summary>交卷時出現「測驗已過期或已提交，請重新開始測驗」</summary>
+        <div>這份考卷已經交過，或是拿到題目後超過 1 小時才交。請再點一次「文意測驗區」重新抽題。</div>
+      </details>
+
+      <details>
+        <summary>註冊時出現「用戶名已存在」</summary>
+        <div>已經有人用了這個名字。可以在名字後面加上班級或座號，例如 <code>王小明401</code>。如果你確定是自己以前註冊過的帳號，請直接登入。</div>
+      </details>
+
+      <details>
+        <summary>忘記密碼怎麼辦？</summary>
+        <div>網站沒有自己重設密碼的功能，請告訴老師，由老師協助處理。</div>
+      </details>
+
+      <details>
+        <summary>網頁一直顯示「載入中...」</summary>
+        <div>可能是網路比較慢，或很多同學同時在使用。請等幾秒鐘，或按 <kbd>F5</kbd> 重新整理頁面。重新整理後不需要重新登入。</div>
+      </details>
+
+      <details>
+        <summary>老師更新網站後，按鈕沒有反應或出現錯誤</summary>
+        <div>網站更新後，已經開著的舊頁面可能無法正常使用。請按 <kbd>F5</kbd> 重新整理頁面。</div>
+      </details>
+    </section>
+
+  </main>
+</div>
+
+<footer class="credit">
+  關西國小成語學習網　學生使用說明<br>
+  設計者：Vincent Wang ｜ 關西國小資訊組 ｜ 本說明由 AI（Claude）協助撰寫
+</footer>
+
+</body>
+</html>
