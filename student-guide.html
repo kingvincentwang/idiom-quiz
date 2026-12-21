@@ -53,6 +53,22 @@
     font-weight: 800;
   }
   header.top p { margin: 10px 0 0; opacity: .9; }
+  header.top .go-site {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--gold);
+    color: #2b1a00;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    padding: 10px 26px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    transition: transform .2s ease, background .2s ease;
+  }
+  header.top .go-site:hover { background: #e0ae45; transform: translateY(-2px); }
+  @media print { header.top .go-site { display: none; } }
 
   /* ---------- 版面 ---------- */
   .layout {
@@ -281,6 +297,7 @@
   <div class="seal">使用說明</div>
   <h1>關西國小成語學習網</h1>
   <p>學生操作說明</p>
+  <a class="go-site" href="https://script.google.com/macros/s/AKfycbymX9hQXQK52v0YXcMZLSzXkhLczkWRLenurVWkerw48hFq_fEMJgIPOhdPfvJyQ8vfRQ/exec" target="_blank" rel="noopener">📚 前往成語學習網 ↗</a>
 </header>
 
 <div class="layout">
